@@ -154,7 +154,7 @@ describe("the traits of a batch", () => {
       expect(samples.reduce((a, s) => a + (s.seated[x.id] ?? 0), 0)).toBe(0);
       expect(samples.reduce((a, s) => a + (s.drew[x.id] ?? 0), 0)).toBe(x.drawn);
     }
-  }, 60_000);
+  });
 });
 
 describe("the catalog of one batch", () => {
@@ -196,7 +196,7 @@ describe("the catalog of one batch", () => {
     const loud = drawn({ ...wide, tuning: tuning({ chance: { [id]: 10 } }) }).filter((x) => x === id).length;
     expect(loud).toBeGreaterThan(plain);
     expect(loud).toBeGreaterThanOrEqual(2 * Math.max(1, plain));
-  }, 60_000);
+  });
 
   it("the tuning is the batch's alone: it is off again afterwards and the same seeds repeat", () => {
     const p = params({ count: 4, mutations: 8, tuning: tuning({ off: ["extraArm"], rules: ["needs", "ceiling"] }) });
@@ -218,7 +218,7 @@ describe("the catalog of one batch", () => {
       expect(off).not.toEqual(plain);
     }
     for (const m of CATALOG) expect(m.chance).toBeGreaterThan(0);
-  }, 60_000);
+  });
 
   it("the edits land as the mutation editor's own: a row off is disabled, a factor is a chance", () => {
     const t = tuning({ off: ["tentacle"], chance: { extraArm: 2 } });
