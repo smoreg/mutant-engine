@@ -6,9 +6,9 @@ export default defineConfig({
   resolve: { conditions: ["mutant-engine:source"] },
   ssr: { resolve: { conditions: ["mutant-engine:source"] } },
   test: {
-    // Keep seeded simulation checks usable on small CI runners. Timing budgets live in bench.
+    // Seeded simulation checks run minutes on a 2-core CI runner. Timing budgets live in bench.
     maxWorkers: 2,
-    testTimeout: 60_000,
+    testTimeout: 180_000,
     include: ["packages/**/*.test.ts", "apps/**/*.test.ts"],
     exclude: ["**/node_modules/**", "**/dist/**"],
     environment: "node",
