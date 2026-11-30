@@ -100,5 +100,5 @@ describe("treatments", () => {
       }
     }
     expect(offered).toBeGreaterThan(0);
-  }, 120_000);
+  });
 });

@@ -60,7 +60,7 @@ describe("the last eye and the last stand", () => {
         if (outFeet > 0) expect(standing(st.before).length - outFeet, `seed ${seed} step ${st.index}: the last foot went`).toBeGreaterThanOrEqual(1);
       }
     }
-  }, 120_000);
+  });
 
   it("after 300 mixed mutations most bodies still see and still walk", () => {
     let seeing = 0;
@@ -73,5 +73,5 @@ describe("the last eye and the last stand", () => {
     }
     expect(seeing).toBeGreaterThanOrEqual(16);
     expect(walking).toBeGreaterThanOrEqual(12);
-  }, 120_000);
+  });
 });

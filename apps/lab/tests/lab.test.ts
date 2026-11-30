@@ -284,7 +284,7 @@ describe("statistics", () => {
       expect(s.mass).toBeGreaterThan(0);
       expect(s.heads).toBeGreaterThanOrEqual(1);
     }
-  }, 120_000);
+  });
 
   it("count the abyss: lost strikes, tumours, organs evicted by kind, vitals, the alienness, the leader", () => {
     const params = { seeds: 40, mutations: 30, source: "abyss" as Source };
@@ -307,7 +307,7 @@ describe("statistics", () => {
     expect(lost / (params.seeds * params.mutations)).toBeLessThan(0.1);
     // Other sources never evict.
     for (const s of statsFor({ seeds: 10, mutations: 20, source: "meat" }, true)) expect(s.displaced).toBe(0);
-  }, 120_000);
+  });
 
   it("count the needs (step J): strengths, brains and hearts, who eats, the overload of the mind, territories that would survive", () => {
     const params = { seeds: 30, mutations: 30, source: "abyss" as Source };
@@ -359,7 +359,7 @@ describe("statistics", () => {
     }
     expect(torso).toBeGreaterThan(0);
     expect(limb).toBeGreaterThan(0);
-  }, 120_000);
+  });
 
   it("a light run keeps its events: one per atom, none of the bookkeeping", () => {
     const state: LabState = { seed: 5, start: { kind: "human" }, commands: [{ t: "mutate", source: "abyss", n: 12 }, { t: "tick", n: 3 }, { t: "mutate", source: "spring", n: 2 }], spread: true };

@@ -109,7 +109,7 @@ describe("an operation, before it is done", () => {
         }
       }
     }
-  }, 120_000);
+  });
 
   it("keeps the DOM out", () => {
     const text = readFileSync(join(import.meta.dirname, "..", "..", "..", "packages", "core", "knife-ops.ts"), "utf8");
